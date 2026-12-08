@@ -1,11 +1,5 @@
 # EGARE-CERT: Shared Evidence Acquisition for Partial Certification of Architecture Trade-offs
 
-Release **0.4.0** extends the recovered EGARE graph engine with shared prerequisite acquisition, bounded paired Security–Availability–Maintainability observations, and partial acceptable/Pareto certificates. The release includes the IEEE Access research manuscript, editable figures, implementation, strict evidence replay, fresh controlled comparisons, a faithfully validated published comparator, and an executable controlled application case.
-
-This visual edition presents the existing experiments through 13 main figures and two supplementary figures. It follows one decision from a shared prerequisite and a paired measurement through certification, policy comparison, and a measured ledger-service case. The evidence supports reuse of verified facts and partial decisions under a budget. The matched controls found no consistent additional frontier benefit from weighting actions by their unresolved dependencies. The manuscript is a preprint.
-
-The [supplementary material](manuscript/EGARE_CERT_Supplementary_Material.pdf) accompanies the article. The [revision record](docs/SUBMISSION_REVISION.md) describes the final-evidence reporting check.
-
 ## Install and replay a current decision
 
 Use Python 3.12 or later. From this directory:
