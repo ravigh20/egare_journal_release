@@ -6,19 +6,6 @@ This visual edition presents the existing experiments through 13 main figures an
 
 The [supplementary material](manuscript/EGARE_CERT_Supplementary_Material.pdf) accompanies the article. The [revision record](docs/SUBMISSION_REVISION.md) describes the final-evidence reporting check.
 
-## Manuscript and evidence
-
-| Material | Contents |
-| --- | --- |
-| [Word](manuscript/EGARE_IEEE_Access_Implemented_Journal.docx), [PDF](manuscript/EGARE_IEEE_Access_Implemented_Journal.pdf), and [offline HTML](manuscript/EGARE_CERT_Reading_Copy.html) | Revised paper, including the author-supplied portraits formatted in grayscale. |
-| [Known budgets](results/fixed_budget_sessions/summary.json) and [replay audit](results/fixed_budget_sessions/audit.json) | Seven policies, three prices, thirty seeds and three independently initialized caps. The two smaller caps add 1,260 sessions and the original 630 terminal-cap sessions are reused. |
-| [Conditional certificate ablation](results/implication_certification/ablation.json) and [finite-grid audit](results/certificate_validation/grid_audit.json) | Logical comparisons at fixed evidence, the original and extended rules, and independent enumeration of grid completions. |
-| [Original measured ledger](results/application_case/summary.json) and [updated per-design diagnoses](results/implication_certification/ledger_reports/) | Historical decision records, plus schema 1.1 decisions from the same inputs. |
-| [Measured workload experiment and commands](experiments/ledger_budget/README.md) | Three candidates, a shared 400-cell release check, independent candidate streams, a workload sensitivity study and matched policy replays. |
-| [Changes addressing review](docs/REVIEW_RESPONSE_R12.md) | Corrections, evidence locations, and remaining limitations. |
-| [Method and API](docs/EGARE_CERT_GUIDE.md) and [build the paper](manuscript/README.md) | Inputs, evidence contract, outputs, and manuscript build procedures. |
-| [Release record](docs/REVISION_RELEASE.json) and [render checks](results/manuscript_revision_15_verification.json) | Versions, studies, verification and SHA-256 digests. |
-
 ## Install and replay a current decision
 
 Use Python 3.12 or later. From this directory:
