@@ -1,0 +1,14 @@
+{
+  "study":"held-out 6.50-second ledger deadline",
+  "design_status":"6.50 calibration-seconds was selected after reviewing all eight original 5200–5207 blocks and their 6.06–6.71 mean first-certificate costs. It is intentionally between those means. This file, measurement source, and original results hash are archived before executing any fresh block. No public preregistration.",
+  "fresh_blocks":[6200,6201,6202,6203,6204,6205,6206,6207],
+  "cap_seconds":6.50,
+  "candidates":["strict","modular","combined"],
+  "policies":["egare_cert","widest_fair","gates_first","uniform"],
+  "legacy_share":0.10,
+  "vectors_per_candidate_per_block":646,
+  "primary_endpoint":"Number of eight fresh workload blocks for which each policy certifies at least one frontier member by a hard cap of 6.50 calibration-seconds. Start a new run for every policy. Report all policies, dispositions, and the charging/elapsed distinction.",
+  "secondary_endpoint":"Restricted mean cost to first frontier member; failures charged at 6.50.",
+  "deployment_scope":"Same frozen ledger builds, metric definitions, 400-cell shared rollout predicate and calibration as the original study. Workload target is unchanged. The target budget and independently generated workload replicates differ. Every policy session starts with the gate unresolved, and pays its full price to use the original bound measured evidence if it requests it.",
+  "interpretation":"Confirmation on new draws conditional on deliberately selected cap and the same code, workload, and measured cost table. No implication that this cap was chosen irrespective of original outcomes or will generalize to another service or price schedule."
+}

@@ -1,0 +1,32 @@
+{
+  "description": "Configuration-only Deployment scaling example; this is not a Bank of Anthos experiment",
+  "manifests": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {"name": "demo-api", "namespace": "egare-lab"},
+      "spec": {
+        "replicas": 1,
+        "selector": {"matchLabels": {"app": "demo-api"}},
+        "template": {
+          "metadata": {"labels": {"app": "demo-api"}},
+          "spec": {"containers": [{"name": "api", "image": "example.invalid/demo-api:replace-before-deployment"}]}
+        }
+      }
+    }
+  ],
+  "transformation": {
+    "type": "scale_replicas",
+    "target": {"kind": "Deployment", "name": "demo-api", "namespace": "egare-lab"},
+    "replicas": 3,
+    "preconditions": {"stateless": true}
+  },
+  "lab": {
+    "lab_only": true,
+    "context": "egare-disposable",
+    "namespace": "egare-lab",
+    "allowed_contexts": ["egare-disposable"],
+    "allowed_namespaces": ["egare-lab"],
+    "timeout_seconds": 30
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "data_origin": "synthetic",
+  "purpose": "Independent oracle interface fixtures; not measured financial-system evidence",
+  "security": {
+    "expectations": [
+      {"case_id": "authorized-transfer", "expected": "allow"},
+      {"case_id": "unauthorized-admin", "expected": "deny"}
+    ],
+    "observations": [
+      {"case_id": "authorized-transfer", "outcome": "allow"},
+      {"case_id": "unauthorized-admin", "outcome": "deny"}
+    ]
+  },
+  "transactions": {
+    "expected_transactions": [
+      {"transaction_id": "synthetic-tx-1", "from_account": "synthetic-a", "to_account": "synthetic-b", "amount": "10.00", "currency": "USD"}
+    ],
+    "observed_committed_transfers": [
+      {"commit_id": "synthetic-commit-1", "transaction_id": "synthetic-tx-1", "from_account": "synthetic-a", "to_account": "synthetic-b", "amount": "10.00", "currency": "USD", "http_status": 200}
+    ]
+  },
+  "maintainability": {
+    "predicted_modules": ["api", "ledger"],
+    "changed_modules": ["api", "ledger", "storage"],
+    "tests": {
+      "required_ids": ["preserve-transfer", "reject-invalid-account"],
+      "results": [
+        {"test_id": "preserve-transfer", "baseline": "pass", "candidate": "pass"},
+        {"test_id": "reject-invalid-account", "baseline": "pass", "candidate": "pass"}
+      ]
+    }
+  }
+}

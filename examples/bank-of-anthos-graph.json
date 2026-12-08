@@ -1,0 +1,1547 @@
+{
+  "schema_version": "1.0",
+  "architecture_id": "bank-of-anthos",
+  "name": "Bank of Anthos",
+  "provider": "gcp",
+  "source_type": "kubernetes",
+  "source_provenance": {
+    "label": "GoogleCloudPlatform/bank-of-anthos",
+    "version": "main retrieved 2026-08-08",
+    "retrieval_date": "2026-08-08",
+    "files": {
+      "accounts-db.yaml": "6150ff9dd3004cb69714a3e02854cbb955c65f4c139562a88aaf298f5a5974e6",
+      "balance-reader.yaml": "dda53e53d9a7b399c65c17e4dc9989dd2a511fbc2411e1fb15307a19a81d8518",
+      "config.yaml": "e71c9d6ab4968d101d860ae4197e9de2a142ea3296aa823e74946155a67de69d",
+      "contacts.yaml": "1308a0f64bdbfc772d32f586cd39de686ec41629be10d8d5d7245371fe7e30a8",
+      "frontend.yaml": "36d25cb3a6616ecfa854471857b214dd94cde878e1fd27a33e714c89f6e231f9",
+      "ledger-db.yaml": "4cc469a92ee6960d4204c8ca946b3ca76f4e777445aae9e902eb5a034f448fc8",
+      "ledger-writer.yaml": "a7c19ffe49042d92dd74d865bfc5c9fdc37be732f96419a81d69a2113ca22aee",
+      "loadgenerator.yaml": "85313a84c66b70654073ea6a0fedeb18b49f86fa279b2e233fba2422cee9993a",
+      "transaction-history.yaml": "bdc9fa8250b07ff3b8dde0093693d040a8cd6b1705feacde95fc3223a55c5459",
+      "userservice.yaml": "014720aae6b9631e47c4e0612be5cc585c5c439330fe355699b391c45815ed4f"
+    }
+  },
+  "nodes": [
+    {
+      "id": "default/accounts-db",
+      "name": "accounts-db",
+      "type": "database",
+      "subtype": null,
+      "provider": "gcp",
+      "kind": "StatefulSet",
+      "namespace": "default",
+      "criticality": "high",
+      "data_classification": "unknown",
+      "public_exposure": "none",
+      "replicas": 1,
+      "owner": "accounts",
+      "service_account": "default",
+      "workload_identity": false,
+      "readiness_probe": false,
+      "liveness_probe": false,
+      "startup_probe": false,
+      "health_check": false,
+      "run_as_non_root": null,
+      "allow_privilege_escalation": null,
+      "read_only_root_fs": null,
+      "drops_all_capabilities": false,
+      "resource_requests": true,
+      "resource_limits": true,
+      "topology_spread": null,
+      "pod_disruption_budget": false,
+      "autoscaling": false,
+      "network_policy": false,
+      "durable_storage": false,
+      "image_immutable": true,
+      "image_mutable": false,
+      "plaintext_secret": true,
+      "static_credential": true,
+      "uses_secret_reference": false,
+      "logging": null,
+      "metrics": null,
+      "tracing": null,
+      "technology": "accounts-db",
+      "labels": {
+        "app": "accounts-db",
+        "application": "bank-of-anthos",
+        "environment": "development",
+        "team": "accounts",
+        "tier": "db"
+      },
+      "images": [
+        "us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/accounts-db:v0.6.10@sha256:d95c4094c75f69069b915ef3adc99a8f95e43077885140cdeeb90d807ea74eff"
+      ],
+      "config_refs": [
+        "accounts-db-config",
+        "demo-data-config",
+        "environment-config"
+      ],
+      "secret_refs": [],
+      "facts": [
+        {
+          "subject": "default/accounts-db",
+          "predicate": "kubernetes.kind",
+          "object": "StatefulSet",
+          "epistemic_state": "observed",
+          "source": "/mnt/data/egare_actual/sources/bank/accounts-db.yaml",
+          "locator": "StatefulSet/accounts-db",
+          "derivation": [],
+          "confidence": 1.0,
+          "valid_at": "2026-08-08T22:51:31.658731+00:00"
+        },
+        {
+          "subject": "default/accounts-db",
+          "predicate": "replicas",
+          "object": 1,
+          "epistemic_state": "observed",
+          "source": "/mnt/data/egare_actual/sources/bank/accounts-db.yaml",
+          "locator": "StatefulSet/accounts-db/spec/replicas",
+          "derivation": [],
+          "confidence": 1.0,
+          "valid_at": "2026-08-08T22:51:31.658751+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/accounts-db.yaml",
+        "sha256": "6150ff9dd3004cb69714a3e02854cbb955c65f4c139562a88aaf298f5a5974e6",
+        "kind": "StatefulSet",
+        "name": "accounts-db"
+      },
+      "metadata_completeness": 0.5714
+    },
+    {
+      "id": "default/balancereader",
+      "name": "balancereader",
+      "type": "service",
+      "subtype": null,
+      "provider": "gcp",
+      "kind": "Deployment",
+      "namespace": "default",
+      "criticality": "unknown",
+      "data_classification": "unknown",
+      "public_exposure": "none",
+      "replicas": 1,
+      "owner": "ledger",
+      "service_account": "bank-of-anthos",
+      "workload_identity": true,
+      "readiness_probe": true,
+      "liveness_probe": true,
+      "startup_probe": true,
+      "health_check": true,
+      "run_as_non_root": true,
+      "allow_privilege_escalation": false,
+      "read_only_root_fs": true,
+      "drops_all_capabilities": true,
+      "resource_requests": true,
+      "resource_limits": true,
+      "topology_spread": null,
+      "pod_disruption_budget": false,
+      "autoscaling": false,
+      "network_policy": false,
+      "durable_storage": null,
+      "image_immutable": true,
+      "image_mutable": false,
+      "plaintext_secret": true,
+      "static_credential": true,
+      "uses_secret_reference": true,
+      "logging": true,
+      "metrics": true,
+      "tracing": true,
+      "technology": "balancereader",
+      "labels": {
+        "app": "balancereader",
+        "application": "bank-of-anthos",
+        "environment": "development",
+        "team": "ledger",
+        "tier": "backend"
+      },
+      "images": [
+        "us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/balancereader:v0.6.10@sha256:feae443c650786c253bbfa3447d0902dd1689122c13962f97ccc37068d73733b"
+      ],
+      "config_refs": [
+        "environment-config",
+        "ledger-db-config"
+      ],
+      "secret_refs": [
+        "jwt-key"
+      ],
+      "facts": [
+        {
+          "subject": "default/balancereader",
+          "predicate": "kubernetes.kind",
+          "object": "Deployment",
+          "epistemic_state": "observed",
+          "source": "/mnt/data/egare_actual/sources/bank/balance-reader.yaml",
+          "locator": "Deployment/balancereader",
+          "derivation": [],
+          "confidence": 1.0,
+          "valid_at": "2026-08-08T22:51:31.658921+00:00"
+        },
+        {
+          "subject": "default/balancereader",
+          "predicate": "replicas",
+          "object": 1,
+          "epistemic_state": "observed",
+          "source": "/mnt/data/egare_actual/sources/bank/balance-reader.yaml",
+          "locator": "Deployment/balancereader/spec/replicas",
+          "derivation": [],
+          "confidence": 1.0,
+          "valid_at": "2026-08-08T22:51:31.658927+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/balance-reader.yaml",
+        "sha256": "dda53e53d9a7b399c65c17e4dc9989dd2a511fbc2411e1fb15307a19a81d8518",
+        "kind": "Deployment",
+        "name": "balancereader"
+      },
+      "metadata_completeness": 0.8571
+    },
+    {
+      "id": "default/contacts",
+      "name": "contacts",
+      "type": "service",
+      "subtype": null,
+      "provider": "gcp",
+      "kind": "Deployment",
+      "namespace": "default",
+      "criticality": "unknown",
+      "data_classification": "unknown",
+      "public_exposure": "none",
+      "replicas": 1,
+      "owner": "accounts",
+      "service_account": "bank-of-anthos",
+      "workload_identity": true,
+      "readiness_probe": true,
+      "liveness_probe": false,
+      "startup_probe": false,
+      "health_check": true,
+      "run_as_non_root": true,
+      "allow_privilege_escalation": false,
+      "read_only_root_fs": true,
+      "drops_all_capabilities": true,
+      "resource_requests": true,
+      "resource_limits": true,
+      "topology_spread": null,
+      "pod_disruption_budget": false,
+      "autoscaling": false,
+      "network_policy": false,
+      "durable_storage": null,
+      "image_immutable": true,
+      "image_mutable": false,
+      "plaintext_secret": true,
+      "static_credential": true,
+      "uses_secret_reference": true,
+      "logging": true,
+      "metrics": null,
+      "tracing": true,
+      "technology": "contacts",
+      "labels": {
+        "app": "contacts",
+        "application": "bank-of-anthos",
+        "environment": "development",
+        "team": "accounts",
+        "tier": "backend"
+      },
+      "images": [
+        "us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/contacts:v0.6.10@sha256:90d47594270e64f8dafa6da52c89ff70c2483cca0821dff2cc38b1450ac7a6b9"
+      ],
+      "config_refs": [
+        "accounts-db-config",
+        "environment-config"
+      ],
+      "secret_refs": [
+        "jwt-key"
+      ],
+      "facts": [
+        {
+          "subject": "default/contacts",
+          "predicate": "kubernetes.kind",
+          "object": "Deployment",
+          "epistemic_state": "observed",
+          "source": "/mnt/data/egare_actual/sources/bank/contacts.yaml",
+          "locator": "Deployment/contacts",
+          "derivation": [],
+          "confidence": 1.0,
+          "valid_at": "2026-08-08T22:51:31.659026+00:00"
+        },
+        {
+          "subject": "default/contacts",
+          "predicate": "replicas",
+          "object": 1,
+          "epistemic_state": "observed",
+          "source": "/mnt/data/egare_actual/sources/bank/contacts.yaml",
+          "locator": "Deployment/contacts/spec/replicas",
+          "derivation": [],
+          "confidence": 1.0,
+          "valid_at": "2026-08-08T22:51:31.659032+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/contacts.yaml",
+        "sha256": "1308a0f64bdbfc772d32f586cd39de686ec41629be10d8d5d7245371fe7e30a8",
+        "kind": "Deployment",
+        "name": "contacts"
+      },
+      "metadata_completeness": 0.7857
+    },
+    {
+      "id": "default/frontend",
+      "name": "frontend",
+      "type": "service",
+      "subtype": null,
+      "provider": "gcp",
+      "kind": "Deployment",
+      "namespace": "default",
+      "criticality": "high",
+      "data_classification": "unknown",
+      "public_exposure": "potential",
+      "replicas": 1,
+      "owner": "frontend",
+      "service_account": "bank-of-anthos",
+      "workload_identity": true,
+      "readiness_probe": true,
+      "liveness_probe": true,
+      "startup_probe": false,
+      "health_check": true,
+      "run_as_non_root": true,
+      "allow_privilege_escalation": false,
+      "read_only_root_fs": true,
+      "drops_all_capabilities": true,
+      "resource_requests": true,
+      "resource_limits": true,
+      "topology_spread": null,
+      "pod_disruption_budget": false,
+      "autoscaling": false,
+      "network_policy": false,
+      "durable_storage": null,
+      "image_immutable": true,
+      "image_mutable": false,
+      "plaintext_secret": true,
+      "static_credential": true,
+      "uses_secret_reference": true,
+      "logging": true,
+      "metrics": null,
+      "tracing": true,
+      "technology": "frontend",
+      "labels": {
+        "app": "frontend",
+        "application": "bank-of-anthos",
+        "environment": "development",
+        "team": "frontend",
+        "tier": "web"
+      },
+      "images": [
+        "us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/frontend:v0.6.10@sha256:076294ce717309f711743fa3b72a9809c7f156edf1c4fa58505fd9f436d65345"
+      ],
+      "config_refs": [
+        "demo-data-config",
+        "environment-config",
+        "oauth-config",
+        "service-api-config"
+      ],
+      "secret_refs": [
+        "jwt-key"
+      ],
+      "facts": [
+        {
+          "subject": "default/frontend",
+          "predicate": "kubernetes.kind",
+          "object": "Deployment",
+          "epistemic_state": "observed",
+          "source": "/mnt/data/egare_actual/sources/bank/frontend.yaml",
+          "locator": "Deployment/frontend",
+          "derivation": [],
+          "confidence": 1.0,
+          "valid_at": "2026-08-08T22:51:31.659185+00:00"
+        },
+        {
+          "subject": "default/frontend",
+          "predicate": "replicas",
+          "object": 1,
+          "epistemic_state": "observed",
+          "source": "/mnt/data/egare_actual/sources/bank/frontend.yaml",
+          "locator": "Deployment/frontend/spec/replicas",
+          "derivation": [],
+          "confidence": 1.0,
+          "valid_at": "2026-08-08T22:51:31.659191+00:00"
+        },
+        {
+          "subject": "default/frontend",
+          "predicate": "publicExposure",
+          "object": "potential",
+          "epistemic_state": "inferred",
+          "source": "/mnt/data/egare_actual/sources/bank/frontend.yaml",
+          "locator": "Service/spec/type",
+          "derivation": [
+            "LoadBalancer or NodePort service"
+          ],
+          "confidence": 0.8,
+          "valid_at": "2026-08-08T22:51:31.659197+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/frontend.yaml",
+        "sha256": "36d25cb3a6616ecfa854471857b214dd94cde878e1fd27a33e714c89f6e231f9",
+        "kind": "Deployment",
+        "name": "frontend"
+      },
+      "metadata_completeness": 0.7857
+    },
+    {
+      "id": "default/ledger-db",
+      "name": "ledger-db",
+      "type": "database",
+      "subtype": null,
+      "provider": "gcp",
+      "kind": "StatefulSet",
+      "namespace": "default",
+      "criticality": "high",
+      "data_classification": "unknown",
+      "public_exposure": "none",
+      "replicas": 1,
+      "owner": "ledger",
+      "service_account": "default",
+      "workload_identity": false,
+      "readiness_probe": false,
+      "liveness_probe": false,
+      "startup_probe": false,
+      "health_check": false,
+      "run_as_non_root": null,
+      "allow_privilege_escalation": null,
+      "read_only_root_fs": null,
+      "drops_all_capabilities": false,
+      "resource_requests": true,
+      "resource_limits": true,
+      "topology_spread": null,
+      "pod_disruption_budget": false,
+      "autoscaling": false,
+      "network_policy": false,
+      "durable_storage": false,
+      "image_immutable": true,
+      "image_mutable": false,
+      "plaintext_secret": true,
+      "static_credential": true,
+      "uses_secret_reference": false,
+      "logging": null,
+      "metrics": null,
+      "tracing": null,
+      "technology": "ledger-db",
+      "labels": {
+        "app": "ledger-db",
+        "application": "bank-of-anthos",
+        "environment": "development",
+        "team": "ledger",
+        "tier": "db"
+      },
+      "images": [
+        "us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledger-db:v0.6.10@sha256:891cb7afe34f358ce7ed7002a1923b25e113b30bca44fecb10cc8b116d665a03"
+      ],
+      "config_refs": [
+        "demo-data-config",
+        "environment-config",
+        "ledger-db-config"
+      ],
+      "secret_refs": [],
+      "facts": [
+        {
+          "subject": "default/ledger-db",
+          "predicate": "kubernetes.kind",
+          "object": "StatefulSet",
+          "epistemic_state": "observed",
+          "source": "/mnt/data/egare_actual/sources/bank/ledger-db.yaml",
+          "locator": "StatefulSet/ledger-db",
+          "derivation": [],
+          "confidence": 1.0,
+          "valid_at": "2026-08-08T22:51:31.659294+00:00"
+        },
+        {
+          "subject": "default/ledger-db",
+          "predicate": "replicas",
+          "object": 1,
+          "epistemic_state": "observed",
+          "source": "/mnt/data/egare_actual/sources/bank/ledger-db.yaml",
+          "locator": "StatefulSet/ledger-db/spec/replicas",
+          "derivation": [],
+          "confidence": 1.0,
+          "valid_at": "2026-08-08T22:51:31.659299+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/ledger-db.yaml",
+        "sha256": "4cc469a92ee6960d4204c8ca946b3ca76f4e777445aae9e902eb5a034f448fc8",
+        "kind": "StatefulSet",
+        "name": "ledger-db"
+      },
+      "metadata_completeness": 0.5714
+    },
+    {
+      "id": "default/ledgerwriter",
+      "name": "ledgerwriter",
+      "type": "service",
+      "subtype": null,
+      "provider": "gcp",
+      "kind": "Deployment",
+      "namespace": "default",
+      "criticality": "unknown",
+      "data_classification": "unknown",
+      "public_exposure": "none",
+      "replicas": 1,
+      "owner": "ledger",
+      "service_account": "bank-of-anthos",
+      "workload_identity": true,
+      "readiness_probe": true,
+      "liveness_probe": false,
+      "startup_probe": true,
+      "health_check": true,
+      "run_as_non_root": true,
+      "allow_privilege_escalation": false,
+      "read_only_root_fs": true,
+      "drops_all_capabilities": true,
+      "resource_requests": true,
+      "resource_limits": true,
+      "topology_spread": null,
+      "pod_disruption_budget": false,
+      "autoscaling": false,
+      "network_policy": false,
+      "durable_storage": null,
+      "image_immutable": true,
+      "image_mutable": false,
+      "plaintext_secret": true,
+      "static_credential": true,
+      "uses_secret_reference": true,
+      "logging": true,
+      "metrics": true,
+      "tracing": true,
+      "technology": "ledgerwriter",
+      "labels": {
+        "app": "ledgerwriter",
+        "application": "bank-of-anthos",
+        "environment": "development",
+        "team": "ledger",
+        "tier": "backend"
+      },
+      "images": [
+        "us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledgerwriter:v0.6.10@sha256:eae37de0d9b28fec7534c1ea860868c87279b0a85b405f8fd66c3d7734e3e42f"
+      ],
+      "config_refs": [
+        "environment-config",
+        "ledger-db-config",
+        "service-api-config"
+      ],
+      "secret_refs": [
+        "jwt-key"
+      ],
+      "facts": [
+        {
+          "subject": "default/ledgerwriter",
+          "predicate": "kubernetes.kind",
+          "object": "Deployment",
+          "epistemic_state": "observed",
+          "source": "/mnt/data/egare_actual/sources/bank/ledger-writer.yaml",
+          "locator": "Deployment/ledgerwriter",
+          "derivation": [],
+          "confidence": 1.0,
+          "valid_at": "2026-08-08T22:51:31.659415+00:00"
+        },
+        {
+          "subject": "default/ledgerwriter",
+          "predicate": "replicas",
+          "object": 1,
+          "epistemic_state": "observed",
+          "source": "/mnt/data/egare_actual/sources/bank/ledger-writer.yaml",
+          "locator": "Deployment/ledgerwriter/spec/replicas",
+          "derivation": [],
+          "confidence": 1.0,
+          "valid_at": "2026-08-08T22:51:31.659420+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/ledger-writer.yaml",
+        "sha256": "a7c19ffe49042d92dd74d865bfc5c9fdc37be732f96419a81d69a2113ca22aee",
+        "kind": "Deployment",
+        "name": "ledgerwriter"
+      },
+      "metadata_completeness": 0.8571
+    },
+    {
+      "id": "default/loadgenerator",
+      "name": "loadgenerator",
+      "type": "test-client",
+      "subtype": null,
+      "provider": "gcp",
+      "kind": "Deployment",
+      "namespace": "default",
+      "criticality": "unknown",
+      "data_classification": "unknown",
+      "public_exposure": "none",
+      "replicas": 1,
+      "owner": "loadgenerator",
+      "service_account": "default",
+      "workload_identity": false,
+      "readiness_probe": false,
+      "liveness_probe": false,
+      "startup_probe": false,
+      "health_check": false,
+      "run_as_non_root": true,
+      "allow_privilege_escalation": false,
+      "read_only_root_fs": true,
+      "drops_all_capabilities": true,
+      "resource_requests": true,
+      "resource_limits": true,
+      "topology_spread": null,
+      "pod_disruption_budget": false,
+      "autoscaling": false,
+      "network_policy": false,
+      "durable_storage": null,
+      "image_immutable": true,
+      "image_mutable": false,
+      "plaintext_secret": false,
+      "static_credential": false,
+      "uses_secret_reference": false,
+      "logging": true,
+      "metrics": null,
+      "tracing": null,
+      "technology": "loadgenerator",
+      "labels": {
+        "app": "loadgenerator",
+        "environment": "development",
+        "team": "loadgenerator",
+        "tier": "test"
+      },
+      "images": [
+        "us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/loadgenerator:v0.6.10@sha256:dd7e27f1b1bcbb9c85070eb900a6060d098d06d62ef03f98182424919895df83"
+      ],
+      "config_refs": [],
+      "secret_refs": [],
+      "facts": [
+        {
+          "subject": "default/loadgenerator",
+          "predicate": "kubernetes.kind",
+          "object": "Deployment",
+          "epistemic_state": "observed",
+          "source": "/mnt/data/egare_actual/sources/bank/loadgenerator.yaml",
+          "locator": "Deployment/loadgenerator",
+          "derivation": [],
+          "confidence": 1.0,
+          "valid_at": "2026-08-08T22:51:31.659471+00:00"
+        },
+        {
+          "subject": "default/loadgenerator",
+          "predicate": "replicas",
+          "object": 1,
+          "epistemic_state": "observed",
+          "source": "/mnt/data/egare_actual/sources/bank/loadgenerator.yaml",
+          "locator": "Deployment/loadgenerator/spec/replicas",
+          "derivation": [],
+          "confidence": 1.0,
+          "valid_at": "2026-08-08T22:51:31.659475+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/loadgenerator.yaml",
+        "sha256": "85313a84c66b70654073ea6a0fedeb18b49f86fa279b2e233fba2422cee9993a",
+        "kind": "Deployment",
+        "name": "loadgenerator"
+      },
+      "metadata_completeness": 0.7143
+    },
+    {
+      "id": "default/transactionhistory",
+      "name": "transactionhistory",
+      "type": "service",
+      "subtype": null,
+      "provider": "gcp",
+      "kind": "Deployment",
+      "namespace": "default",
+      "criticality": "unknown",
+      "data_classification": "unknown",
+      "public_exposure": "none",
+      "replicas": 1,
+      "owner": "ledger",
+      "service_account": "bank-of-anthos",
+      "workload_identity": true,
+      "readiness_probe": true,
+      "liveness_probe": true,
+      "startup_probe": true,
+      "health_check": true,
+      "run_as_non_root": true,
+      "allow_privilege_escalation": false,
+      "read_only_root_fs": true,
+      "drops_all_capabilities": true,
+      "resource_requests": true,
+      "resource_limits": true,
+      "topology_spread": null,
+      "pod_disruption_budget": false,
+      "autoscaling": false,
+      "network_policy": false,
+      "durable_storage": null,
+      "image_immutable": true,
+      "image_mutable": false,
+      "plaintext_secret": true,
+      "static_credential": true,
+      "uses_secret_reference": true,
+      "logging": true,
+      "metrics": true,
+      "tracing": true,
+      "technology": "transactionhistory",
+      "labels": {
+        "app": "transactionhistory",
+        "application": "bank-of-anthos",
+        "environment": "development",
+        "team": "ledger",
+        "tier": "backend"
+      },
+      "images": [
+        "us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/transactionhistory:v0.6.10@sha256:109cdad9c29a46af2708574ac4635dd73afa30cc020a4fef0266abcde87db744"
+      ],
+      "config_refs": [
+        "environment-config",
+        "ledger-db-config"
+      ],
+      "secret_refs": [
+        "jwt-key"
+      ],
+      "facts": [
+        {
+          "subject": "default/transactionhistory",
+          "predicate": "kubernetes.kind",
+          "object": "Deployment",
+          "epistemic_state": "observed",
+          "source": "/mnt/data/egare_actual/sources/bank/transaction-history.yaml",
+          "locator": "Deployment/transactionhistory",
+          "derivation": [],
+          "confidence": 1.0,
+          "valid_at": "2026-08-08T22:51:31.659573+00:00"
+        },
+        {
+          "subject": "default/transactionhistory",
+          "predicate": "replicas",
+          "object": 1,
+          "epistemic_state": "observed",
+          "source": "/mnt/data/egare_actual/sources/bank/transaction-history.yaml",
+          "locator": "Deployment/transactionhistory/spec/replicas",
+          "derivation": [],
+          "confidence": 1.0,
+          "valid_at": "2026-08-08T22:51:31.659577+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/transaction-history.yaml",
+        "sha256": "bdc9fa8250b07ff3b8dde0093693d040a8cd6b1705feacde95fc3223a55c5459",
+        "kind": "Deployment",
+        "name": "transactionhistory"
+      },
+      "metadata_completeness": 0.8571
+    },
+    {
+      "id": "default/userservice",
+      "name": "userservice",
+      "type": "identity-provider",
+      "subtype": null,
+      "provider": "gcp",
+      "kind": "Deployment",
+      "namespace": "default",
+      "criticality": "high",
+      "data_classification": "unknown",
+      "public_exposure": "none",
+      "replicas": 1,
+      "owner": "accounts",
+      "service_account": "bank-of-anthos",
+      "workload_identity": true,
+      "readiness_probe": true,
+      "liveness_probe": false,
+      "startup_probe": false,
+      "health_check": true,
+      "run_as_non_root": true,
+      "allow_privilege_escalation": false,
+      "read_only_root_fs": true,
+      "drops_all_capabilities": true,
+      "resource_requests": true,
+      "resource_limits": true,
+      "topology_spread": null,
+      "pod_disruption_budget": false,
+      "autoscaling": false,
+      "network_policy": false,
+      "durable_storage": null,
+      "image_immutable": true,
+      "image_mutable": false,
+      "plaintext_secret": true,
+      "static_credential": true,
+      "uses_secret_reference": true,
+      "logging": true,
+      "metrics": null,
+      "tracing": true,
+      "technology": "userservice",
+      "labels": {
+        "app": "userservice",
+        "application": "bank-of-anthos",
+        "environment": "development",
+        "team": "accounts",
+        "tier": "backend"
+      },
+      "images": [
+        "us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/userservice:v0.6.10@sha256:d8c4412edc46ab105000f721788b73301651cc43b19cee7e7302739f81882dcc"
+      ],
+      "config_refs": [
+        "accounts-db-config",
+        "environment-config"
+      ],
+      "secret_refs": [
+        "jwt-key"
+      ],
+      "facts": [
+        {
+          "subject": "default/userservice",
+          "predicate": "kubernetes.kind",
+          "object": "Deployment",
+          "epistemic_state": "observed",
+          "source": "/mnt/data/egare_actual/sources/bank/userservice.yaml",
+          "locator": "Deployment/userservice",
+          "derivation": [],
+          "confidence": 1.0,
+          "valid_at": "2026-08-08T22:51:31.659655+00:00"
+        },
+        {
+          "subject": "default/userservice",
+          "predicate": "replicas",
+          "object": 1,
+          "epistemic_state": "observed",
+          "source": "/mnt/data/egare_actual/sources/bank/userservice.yaml",
+          "locator": "Deployment/userservice/spec/replicas",
+          "derivation": [],
+          "confidence": 1.0,
+          "valid_at": "2026-08-08T22:51:31.659660+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/userservice.yaml",
+        "sha256": "014720aae6b9631e47c4e0612be5cc585c5c439330fe355699b391c45815ed4f",
+        "kind": "Deployment",
+        "name": "userservice"
+      },
+      "metadata_completeness": 0.7857
+    },
+    {
+      "id": "external/internet",
+      "name": "Internet client",
+      "type": "actor",
+      "subtype": null,
+      "provider": "external",
+      "kind": null,
+      "namespace": "default",
+      "criticality": "unknown",
+      "data_classification": "public",
+      "public_exposure": "observed",
+      "replicas": null,
+      "owner": null,
+      "service_account": null,
+      "workload_identity": null,
+      "readiness_probe": null,
+      "liveness_probe": null,
+      "startup_probe": null,
+      "health_check": null,
+      "run_as_non_root": null,
+      "allow_privilege_escalation": null,
+      "read_only_root_fs": null,
+      "drops_all_capabilities": null,
+      "resource_requests": null,
+      "resource_limits": null,
+      "topology_spread": null,
+      "pod_disruption_budget": null,
+      "autoscaling": null,
+      "network_policy": null,
+      "durable_storage": null,
+      "image_immutable": null,
+      "image_mutable": null,
+      "plaintext_secret": false,
+      "static_credential": false,
+      "uses_secret_reference": false,
+      "logging": null,
+      "metrics": null,
+      "tracing": null,
+      "technology": null,
+      "labels": {},
+      "images": [],
+      "config_refs": [],
+      "secret_refs": [],
+      "facts": [
+        {
+          "subject": "external/internet",
+          "predicate": "represents",
+          "object": "untrusted client",
+          "epistemic_state": "assumed",
+          "source": "EGARE normalization",
+          "locator": null,
+          "derivation": [
+            "At least one LoadBalancer or NodePort Service exists"
+          ],
+          "confidence": 0.8,
+          "valid_at": "2026-08-08T22:51:31.659686+00:00"
+        }
+      ],
+      "source_provenance": {
+        "derived": true
+      },
+      "metadata_completeness": 0.5
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0002",
+      "source": "default/balancereader",
+      "target": "default/ledger-db",
+      "type": "reads",
+      "protocol": null,
+      "port": null,
+      "synchronous": true,
+      "encrypted": null,
+      "authenticated": null,
+      "timeout_configured": null,
+      "retry_enabled": null,
+      "circuit_breaker_enabled": null,
+      "trust_boundary_crossing": null,
+      "data_classification": "unknown",
+      "facts": [
+        {
+          "subject": "default/balancereader",
+          "predicate": "reads",
+          "object": "default/ledger-db",
+          "epistemic_state": "inferred",
+          "source": "/mnt/data/egare_actual/sources/bank/balance-reader.yaml",
+          "locator": "env/SPRING_DATASOURCE_URL",
+          "derivation": [
+            "internal service hostname reference"
+          ],
+          "confidence": 0.95,
+          "valid_at": "2026-08-08T22:51:31.661330+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/balance-reader.yaml",
+        "locator": "env/SPRING_DATASOURCE_URL",
+        "value": "jdbc:postgresql://ledger-db:5432/postgresdb",
+        "derivation": [
+          "internal service hostname reference"
+        ]
+      }
+    },
+    {
+      "id": "e0003",
+      "source": "default/contacts",
+      "target": "default/accounts-db",
+      "type": "reads",
+      "protocol": null,
+      "port": null,
+      "synchronous": true,
+      "encrypted": null,
+      "authenticated": null,
+      "timeout_configured": null,
+      "retry_enabled": null,
+      "circuit_breaker_enabled": null,
+      "trust_boundary_crossing": null,
+      "data_classification": "unknown",
+      "facts": [
+        {
+          "subject": "default/contacts",
+          "predicate": "reads",
+          "object": "default/accounts-db",
+          "epistemic_state": "inferred",
+          "source": "/mnt/data/egare_actual/sources/bank/contacts.yaml",
+          "locator": "env/ACCOUNTS_DB_URI",
+          "derivation": [
+            "internal service hostname reference"
+          ],
+          "confidence": 0.95,
+          "valid_at": "2026-08-08T22:51:31.661578+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/contacts.yaml",
+        "locator": "env/ACCOUNTS_DB_URI",
+        "value": "postgresql://accounts-admin:accounts-pwd@accounts-db:5432/accounts-db",
+        "derivation": [
+          "internal service hostname reference"
+        ]
+      }
+    },
+    {
+      "id": "e0005",
+      "source": "default/frontend",
+      "target": "default/balancereader",
+      "type": "calls",
+      "protocol": null,
+      "port": null,
+      "synchronous": true,
+      "encrypted": null,
+      "authenticated": null,
+      "timeout_configured": null,
+      "retry_enabled": null,
+      "circuit_breaker_enabled": null,
+      "trust_boundary_crossing": null,
+      "data_classification": "unknown",
+      "facts": [
+        {
+          "subject": "default/frontend",
+          "predicate": "calls",
+          "object": "default/balancereader",
+          "epistemic_state": "inferred",
+          "source": "/mnt/data/egare_actual/sources/bank/frontend.yaml",
+          "locator": "env/BALANCES_API_ADDR",
+          "derivation": [
+            "internal service hostname reference"
+          ],
+          "confidence": 0.95,
+          "valid_at": "2026-08-08T22:51:31.661987+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/frontend.yaml",
+        "locator": "env/BALANCES_API_ADDR",
+        "value": "balancereader:8080",
+        "derivation": [
+          "internal service hostname reference"
+        ]
+      }
+    },
+    {
+      "id": "e0007",
+      "source": "default/frontend",
+      "target": "default/contacts",
+      "type": "calls",
+      "protocol": null,
+      "port": null,
+      "synchronous": true,
+      "encrypted": null,
+      "authenticated": null,
+      "timeout_configured": null,
+      "retry_enabled": null,
+      "circuit_breaker_enabled": null,
+      "trust_boundary_crossing": null,
+      "data_classification": "unknown",
+      "facts": [
+        {
+          "subject": "default/frontend",
+          "predicate": "calls",
+          "object": "default/contacts",
+          "epistemic_state": "inferred",
+          "source": "/mnt/data/egare_actual/sources/bank/frontend.yaml",
+          "locator": "env/CONTACTS_API_ADDR",
+          "derivation": [
+            "internal service hostname reference"
+          ],
+          "confidence": 0.95,
+          "valid_at": "2026-08-08T22:51:31.662055+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/frontend.yaml",
+        "locator": "env/CONTACTS_API_ADDR",
+        "value": "contacts:8080",
+        "derivation": [
+          "internal service hostname reference"
+        ]
+      }
+    },
+    {
+      "id": "e0004",
+      "source": "default/frontend",
+      "target": "default/ledgerwriter",
+      "type": "calls",
+      "protocol": null,
+      "port": null,
+      "synchronous": true,
+      "encrypted": null,
+      "authenticated": null,
+      "timeout_configured": null,
+      "retry_enabled": null,
+      "circuit_breaker_enabled": null,
+      "trust_boundary_crossing": null,
+      "data_classification": "unknown",
+      "facts": [
+        {
+          "subject": "default/frontend",
+          "predicate": "calls",
+          "object": "default/ledgerwriter",
+          "epistemic_state": "inferred",
+          "source": "/mnt/data/egare_actual/sources/bank/frontend.yaml",
+          "locator": "env/TRANSACTIONS_API_ADDR",
+          "derivation": [
+            "internal service hostname reference"
+          ],
+          "confidence": 0.95,
+          "valid_at": "2026-08-08T22:51:31.661949+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/frontend.yaml",
+        "locator": "env/TRANSACTIONS_API_ADDR",
+        "value": "ledgerwriter:8080",
+        "derivation": [
+          "internal service hostname reference"
+        ]
+      }
+    },
+    {
+      "id": "e0006",
+      "source": "default/frontend",
+      "target": "default/transactionhistory",
+      "type": "calls",
+      "protocol": null,
+      "port": null,
+      "synchronous": true,
+      "encrypted": null,
+      "authenticated": null,
+      "timeout_configured": null,
+      "retry_enabled": null,
+      "circuit_breaker_enabled": null,
+      "trust_boundary_crossing": null,
+      "data_classification": "unknown",
+      "facts": [
+        {
+          "subject": "default/frontend",
+          "predicate": "calls",
+          "object": "default/transactionhistory",
+          "epistemic_state": "inferred",
+          "source": "/mnt/data/egare_actual/sources/bank/frontend.yaml",
+          "locator": "env/HISTORY_API_ADDR",
+          "derivation": [
+            "internal service hostname reference"
+          ],
+          "confidence": 0.95,
+          "valid_at": "2026-08-08T22:51:31.662017+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/frontend.yaml",
+        "locator": "env/HISTORY_API_ADDR",
+        "value": "transactionhistory:8080",
+        "derivation": [
+          "internal service hostname reference"
+        ]
+      }
+    },
+    {
+      "id": "e0008",
+      "source": "default/frontend",
+      "target": "default/userservice",
+      "type": "authenticates",
+      "protocol": null,
+      "port": null,
+      "synchronous": true,
+      "encrypted": null,
+      "authenticated": null,
+      "timeout_configured": null,
+      "retry_enabled": null,
+      "circuit_breaker_enabled": null,
+      "trust_boundary_crossing": null,
+      "data_classification": "unknown",
+      "facts": [
+        {
+          "subject": "default/frontend",
+          "predicate": "authenticates",
+          "object": "default/userservice",
+          "epistemic_state": "inferred",
+          "source": "/mnt/data/egare_actual/sources/bank/frontend.yaml",
+          "locator": "env/USERSERVICE_API_ADDR",
+          "derivation": [
+            "internal service hostname reference"
+          ],
+          "confidence": 0.95,
+          "valid_at": "2026-08-08T22:51:31.662090+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/frontend.yaml",
+        "locator": "env/USERSERVICE_API_ADDR",
+        "value": "userservice:8080",
+        "derivation": [
+          "internal service hostname reference"
+        ]
+      }
+    },
+    {
+      "id": "e0009",
+      "source": "default/ledgerwriter",
+      "target": "default/balancereader",
+      "type": "calls",
+      "protocol": null,
+      "port": null,
+      "synchronous": true,
+      "encrypted": null,
+      "authenticated": null,
+      "timeout_configured": null,
+      "retry_enabled": null,
+      "circuit_breaker_enabled": null,
+      "trust_boundary_crossing": null,
+      "data_classification": "unknown",
+      "facts": [
+        {
+          "subject": "default/ledgerwriter",
+          "predicate": "calls",
+          "object": "default/balancereader",
+          "epistemic_state": "inferred",
+          "source": "/mnt/data/egare_actual/sources/bank/ledger-writer.yaml",
+          "locator": "env/BALANCES_API_ADDR",
+          "derivation": [
+            "internal service hostname reference"
+          ],
+          "confidence": 0.95,
+          "valid_at": "2026-08-08T22:51:31.662729+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/ledger-writer.yaml",
+        "locator": "env/BALANCES_API_ADDR",
+        "value": "balancereader:8080",
+        "derivation": [
+          "internal service hostname reference"
+        ]
+      }
+    },
+    {
+      "id": "e0011",
+      "source": "default/ledgerwriter",
+      "target": "default/contacts",
+      "type": "calls",
+      "protocol": null,
+      "port": null,
+      "synchronous": true,
+      "encrypted": null,
+      "authenticated": null,
+      "timeout_configured": null,
+      "retry_enabled": null,
+      "circuit_breaker_enabled": null,
+      "trust_boundary_crossing": null,
+      "data_classification": "unknown",
+      "facts": [
+        {
+          "subject": "default/ledgerwriter",
+          "predicate": "calls",
+          "object": "default/contacts",
+          "epistemic_state": "inferred",
+          "source": "/mnt/data/egare_actual/sources/bank/ledger-writer.yaml",
+          "locator": "env/CONTACTS_API_ADDR",
+          "derivation": [
+            "internal service hostname reference"
+          ],
+          "confidence": 0.95,
+          "valid_at": "2026-08-08T22:51:31.662797+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/ledger-writer.yaml",
+        "locator": "env/CONTACTS_API_ADDR",
+        "value": "contacts:8080",
+        "derivation": [
+          "internal service hostname reference"
+        ]
+      }
+    },
+    {
+      "id": "e0013",
+      "source": "default/ledgerwriter",
+      "target": "default/ledger-db",
+      "type": "reads",
+      "protocol": null,
+      "port": null,
+      "synchronous": true,
+      "encrypted": null,
+      "authenticated": null,
+      "timeout_configured": null,
+      "retry_enabled": null,
+      "circuit_breaker_enabled": null,
+      "trust_boundary_crossing": null,
+      "data_classification": "unknown",
+      "facts": [
+        {
+          "subject": "default/ledgerwriter",
+          "predicate": "reads",
+          "object": "default/ledger-db",
+          "epistemic_state": "inferred",
+          "source": "/mnt/data/egare_actual/sources/bank/ledger-writer.yaml",
+          "locator": "env/SPRING_DATASOURCE_URL",
+          "derivation": [
+            "internal service hostname reference"
+          ],
+          "confidence": 0.95,
+          "valid_at": "2026-08-08T22:51:31.662992+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/ledger-writer.yaml",
+        "locator": "env/SPRING_DATASOURCE_URL",
+        "value": "jdbc:postgresql://ledger-db:5432/postgresdb",
+        "derivation": [
+          "internal service hostname reference"
+        ]
+      }
+    },
+    {
+      "id": "e0010",
+      "source": "default/ledgerwriter",
+      "target": "default/transactionhistory",
+      "type": "calls",
+      "protocol": null,
+      "port": null,
+      "synchronous": true,
+      "encrypted": null,
+      "authenticated": null,
+      "timeout_configured": null,
+      "retry_enabled": null,
+      "circuit_breaker_enabled": null,
+      "trust_boundary_crossing": null,
+      "data_classification": "unknown",
+      "facts": [
+        {
+          "subject": "default/ledgerwriter",
+          "predicate": "calls",
+          "object": "default/transactionhistory",
+          "epistemic_state": "inferred",
+          "source": "/mnt/data/egare_actual/sources/bank/ledger-writer.yaml",
+          "locator": "env/HISTORY_API_ADDR",
+          "derivation": [
+            "internal service hostname reference"
+          ],
+          "confidence": 0.95,
+          "valid_at": "2026-08-08T22:51:31.662760+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/ledger-writer.yaml",
+        "locator": "env/HISTORY_API_ADDR",
+        "value": "transactionhistory:8080",
+        "derivation": [
+          "internal service hostname reference"
+        ]
+      }
+    },
+    {
+      "id": "e0012",
+      "source": "default/ledgerwriter",
+      "target": "default/userservice",
+      "type": "authenticates",
+      "protocol": null,
+      "port": null,
+      "synchronous": true,
+      "encrypted": null,
+      "authenticated": null,
+      "timeout_configured": null,
+      "retry_enabled": null,
+      "circuit_breaker_enabled": null,
+      "trust_boundary_crossing": null,
+      "data_classification": "unknown",
+      "facts": [
+        {
+          "subject": "default/ledgerwriter",
+          "predicate": "authenticates",
+          "object": "default/userservice",
+          "epistemic_state": "inferred",
+          "source": "/mnt/data/egare_actual/sources/bank/ledger-writer.yaml",
+          "locator": "env/USERSERVICE_API_ADDR",
+          "derivation": [
+            "internal service hostname reference"
+          ],
+          "confidence": 0.95,
+          "valid_at": "2026-08-08T22:51:31.662834+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/ledger-writer.yaml",
+        "locator": "env/USERSERVICE_API_ADDR",
+        "value": "userservice:8080",
+        "derivation": [
+          "internal service hostname reference"
+        ]
+      }
+    },
+    {
+      "id": "e0014",
+      "source": "default/loadgenerator",
+      "target": "default/frontend",
+      "type": "calls",
+      "protocol": null,
+      "port": null,
+      "synchronous": true,
+      "encrypted": null,
+      "authenticated": null,
+      "timeout_configured": null,
+      "retry_enabled": null,
+      "circuit_breaker_enabled": null,
+      "trust_boundary_crossing": null,
+      "data_classification": "unknown",
+      "facts": [
+        {
+          "subject": "default/loadgenerator",
+          "predicate": "calls",
+          "object": "default/frontend",
+          "epistemic_state": "inferred",
+          "source": "/mnt/data/egare_actual/sources/bank/loadgenerator.yaml",
+          "locator": "env/FRONTEND_ADDR",
+          "derivation": [
+            "internal service hostname reference"
+          ],
+          "confidence": 0.95,
+          "valid_at": "2026-08-08T22:51:31.663084+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/loadgenerator.yaml",
+        "locator": "env/FRONTEND_ADDR",
+        "value": "frontend:80",
+        "derivation": [
+          "internal service hostname reference"
+        ]
+      }
+    },
+    {
+      "id": "e0015",
+      "source": "default/transactionhistory",
+      "target": "default/ledger-db",
+      "type": "reads",
+      "protocol": null,
+      "port": null,
+      "synchronous": true,
+      "encrypted": null,
+      "authenticated": null,
+      "timeout_configured": null,
+      "retry_enabled": null,
+      "circuit_breaker_enabled": null,
+      "trust_boundary_crossing": null,
+      "data_classification": "unknown",
+      "facts": [
+        {
+          "subject": "default/transactionhistory",
+          "predicate": "reads",
+          "object": "default/ledger-db",
+          "epistemic_state": "inferred",
+          "source": "/mnt/data/egare_actual/sources/bank/transaction-history.yaml",
+          "locator": "env/SPRING_DATASOURCE_URL",
+          "derivation": [
+            "internal service hostname reference"
+          ],
+          "confidence": 0.95,
+          "valid_at": "2026-08-08T22:51:31.663644+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/transaction-history.yaml",
+        "locator": "env/SPRING_DATASOURCE_URL",
+        "value": "jdbc:postgresql://ledger-db:5432/postgresdb",
+        "derivation": [
+          "internal service hostname reference"
+        ]
+      }
+    },
+    {
+      "id": "e0016",
+      "source": "default/userservice",
+      "target": "default/accounts-db",
+      "type": "reads",
+      "protocol": null,
+      "port": null,
+      "synchronous": true,
+      "encrypted": null,
+      "authenticated": null,
+      "timeout_configured": null,
+      "retry_enabled": null,
+      "circuit_breaker_enabled": null,
+      "trust_boundary_crossing": null,
+      "data_classification": "unknown",
+      "facts": [
+        {
+          "subject": "default/userservice",
+          "predicate": "reads",
+          "object": "default/accounts-db",
+          "epistemic_state": "inferred",
+          "source": "/mnt/data/egare_actual/sources/bank/userservice.yaml",
+          "locator": "env/ACCOUNTS_DB_URI",
+          "derivation": [
+            "internal service hostname reference"
+          ],
+          "confidence": 0.95,
+          "valid_at": "2026-08-08T22:51:31.663943+00:00"
+        }
+      ],
+      "source_provenance": {
+        "file": "/mnt/data/egare_actual/sources/bank/userservice.yaml",
+        "locator": "env/ACCOUNTS_DB_URI",
+        "value": "postgresql://accounts-admin:accounts-pwd@accounts-db:5432/accounts-db",
+        "derivation": [
+          "internal service hostname reference"
+        ]
+      }
+    },
+    {
+      "id": "e0001",
+      "source": "external/internet",
+      "target": "default/frontend",
+      "type": "routes",
+      "protocol": null,
+      "port": null,
+      "synchronous": true,
+      "encrypted": null,
+      "authenticated": null,
+      "timeout_configured": null,
+      "retry_enabled": null,
+      "circuit_breaker_enabled": null,
+      "trust_boundary_crossing": null,
+      "data_classification": "unknown",
+      "facts": [
+        {
+          "subject": "external/internet",
+          "predicate": "routes",
+          "object": "default/frontend",
+          "epistemic_state": "inferred",
+          "source": "GoogleCloudPlatform/bank-of-anthos",
+          "locator": null,
+          "derivation": [
+            "public Service type"
+          ],
+          "confidence": 0.8,
+          "valid_at": "2026-08-08T22:51:31.659710+00:00"
+        }
+      ],
+      "source_provenance": {
+        "derived": true,
+        "derivation": [
+          "public Service type"
+        ]
+      }
+    }
+  ],
+  "requirements": {},
+  "artifact_inventory": {
+    "file_count": 10,
+    "document_count": 23,
+    "kind_counts": {
+      "ConfigMap": 5,
+      "Deployment": 7,
+      "Service": 8,
+      "ServiceAccount": 1,
+      "StatefulSet": 2
+    },
+    "workload_count": 9,
+    "service_count": 8,
+    "bound_service_count": 8,
+    "configmap_count": 5,
+    "secret_resource_count": 0,
+    "network_policy_count": 0,
+    "hpa_count": 0,
+    "pdb_count": 0,
+    "duplicate_workload_declaration_count": 0,
+    "duplicate_service_declaration_count": 0
+  },
+  "assumptions": [
+    "LoadBalancer and NodePort Services are modeled as potential, not proven, public exposure.",
+    "Dependencies are inferred only from manifest-visible service addresses; code-level defaults are outside scope.",
+    "Absence of a Kubernetes object is evidence of absence from the retrieved artifact, not proof that an external platform control is absent.",
+    "Data classification is unknown unless explicitly added by a controlled mutation or benchmark annotation."
+  ],
+  "unknowns": [
+    "Cloud perimeter controls, managed WAFs, and controls configured outside the retrieved manifests.",
+    "Actual zone placement, failure domains, production traffic, runtime authentication, and observed recovery behavior.",
+    "Code-level dependencies not represented by environment variables or ConfigMaps."
+  ],
+  "transformation_history": []
+}
